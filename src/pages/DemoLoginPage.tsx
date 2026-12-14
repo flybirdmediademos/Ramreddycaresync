@@ -177,8 +177,8 @@ export function DemoLoginPage() {
               <div className="relative rounded-3xl overflow-hidden border border-[#E2D9F3] shadow-lg">
                 <img
                   src="/assets/images/hero-banner.jpg"
-                  alt="RamReddy Caresync Healthcare Illustration"
-                  className="w-full h-56 sm:h-64 object-cover"
+                  alt="RamReddy Caresync Doctor Consultation"
+                  className="w-full h-56 sm:h-64 object-cover object-top"
                 />
               </div>
             </div>
