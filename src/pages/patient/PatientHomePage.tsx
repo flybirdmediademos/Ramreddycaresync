@@ -22,6 +22,7 @@ import {
   Navigation,
 } from 'lucide-react';
 import { AppShell } from '../../components/layout/AppShell';
+import heroBannerImg from '../../assets/hero-consultation.jpg';
 import { SpecializationIcon } from '../../components/illustrations/MedicalIllustrations';
 import { Badge, Button, Skeleton } from '../../components/ui/Primitives';
 import { useAuth } from '../../context/AuthContext';
@@ -242,7 +243,7 @@ export function PatientHomePage() {
             </div>
             <div className="md:col-span-5">
               <img
-                src="/assets/images/hero-banner.jpg"
+                src={heroBannerImg}
                 alt="RamReddy Caresync Doctor Consultation"
                 decoding="async"
                 className="w-full h-44 sm:h-52 object-cover object-top rounded-3xl border border-white shadow-md"

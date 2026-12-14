@@ -15,6 +15,7 @@ import { getRoleHomePath, useAuth, type UserRole } from '../context/AuthContext'
 import { CareSyncLogo } from '../components/illustrations/MedicalIllustrations';
 import { Badge, Button, useToast } from '../components/ui/Primitives';
 import { useI18n } from '../lib/i18n';
+import heroBannerImg from '../assets/hero-consultation.jpg';
 
 interface DemoCardInfo {
   role: UserRole;
@@ -176,7 +177,7 @@ export function DemoLoginPage() {
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden border border-[#E2D9F3] shadow-lg">
                 <img
-                  src="/assets/images/hero-banner.jpg"
+                  src={heroBannerImg}
                   alt="RamReddy Caresync Doctor Consultation"
                   decoding="async"
                   className="w-full h-56 sm:h-64 object-cover object-top"
