@@ -1,0 +1,224 @@
+import { jsPDF } from 'jspdf';
+
+export interface PrescriptionPdfData {
+  prescription_code: string;
+  issued_at: string;
+  hospital_name: string;
+  hospital_address?: string;
+  hospital_city?: string;
+  hospital_phone?: string;
+  doctor_name: string;
+  doctor_reg: string;
+  specialization_name: string;
+  patient_name: string;
+  patient_code: string;
+  patient_gender?: string;
+  family_member_name?: string | null;
+  complaints?: string;
+  observations?: string;
+  diagnosis: string;
+  general_advice?: string;
+  follow_up_date?: string | null;
+  recommended_lab_tests?: string[];
+  doctor_signature: string;
+  medicines: Array<{
+    medicine_name: string;
+    strength: string;
+    dosage: string;
+    frequency: string;
+    morning_dose: number;
+    afternoon_dose: number;
+    night_dose: number;
+    food_timing: string;
+    duration_days: number;
+    quantity: string;
+    instructions?: string;
+  }>;
+}
+
+export function downloadPrescriptionPdf(rx: PrescriptionPdfData): void {
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+
+  // Header band
+  doc.setFillColor(46, 42, 74); // #2E2A4A
+  doc.rect(0, 0, 595, 86, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(18);
+  doc.text('RamReddy Caresync — Reddy Hospital Management', 40, 34);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.text(rx.hospital_name || 'Reddy Care Hospital', 40, 52);
+  doc.text(
+    `${rx.hospital_address || ''} ${rx.hospital_city || ''}  |  ${rx.hospital_phone || ''}`,
+    40,
+    67
+  );
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text(`Rx: ${rx.prescription_code}`, 430, 36);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.text(`Date: ${String(rx.issued_at).slice(0, 10)}`, 430, 52);
+
+  let y = 112;
+  doc.setTextColor(15, 23, 42);
+  doc.setFillColor(239, 246, 255);
+  doc.roundedRect(36, y - 16, 523, 62, 8, 8, 'F');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text(
+    `Patient: ${rx.family_member_name ? `${rx.family_member_name} (via ${rx.patient_name})` : rx.patient_name}`,
+    48,
+    y + 4
+  );
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.text(`Patient ID: ${rx.patient_code}   |   Gender: ${rx.patient_gender || 'N/A'}`, 48, y + 22);
+  doc.text(`Doctor: ${rx.doctor_name} (${rx.specialization_name})   |   Reg: ${rx.doctor_reg}`, 48, y + 37);
+
+  y += 72;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('Diagnosis & Clinical Summary', 40, y);
+  y += 16;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.text(`Diagnosis: ${rx.diagnosis}`, 40, y);
+  y += 15;
+  if (rx.complaints) {
+    doc.text(`Complaints: ${rx.complaints}`, 40, y);
+    y += 15;
+  }
+  if (rx.observations) {
+    doc.text(`Observations: ${rx.observations}`, 40, y);
+    y += 18;
+  }
+
+  y += 8;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(37, 99, 235);
+  doc.text('Prescribed Medicines (Rx)', 40, y);
+  y += 16;
+
+  doc.setTextColor(15, 23, 42);
+  rx.medicines.forEach((m, idx) => {
+    const schedule = `${m.morning_dose ? '1' : '0'}-${m.afternoon_dose ? '1' : '0'}-${m.night_dose ? '1' : '0'}`;
+    const timing = m.food_timing.replace('_', ' ');
+    doc.setFillColor(248, 250, 252);
+    doc.roundedRect(36, y - 10, 523, 42, 6, 6, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text(`${idx + 1}. ${m.medicine_name} (${m.strength})`, 46, y + 4);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.text(
+      `Dosage: ${m.dosage} | Schedule: ${schedule} (${m.frequency}) | ${timing} | ${m.duration_days} days | Qty: ${m.quantity}`,
+      46,
+      y + 20
+    );
+    y += 50;
+  });
+
+  if (rx.recommended_lab_tests && rx.recommended_lab_tests.length > 0) {
+    y += 8;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.text('Recommended Lab Tests:', 40, y);
+    y += 14;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.text(rx.recommended_lab_tests.join(', '), 40, y);
+    y += 18;
+  }
+
+  if (rx.general_advice) {
+    y += 6;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.text('Advice:', 40, y);
+    y += 14;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    const wrapped = doc.splitTextToSize(rx.general_advice, 510);
+    doc.text(wrapped, 40, y);
+    y += wrapped.length * 13 + 8;
+  }
+
+  if (rx.follow_up_date) {
+    doc.setFont('helvetica', 'bold');
+    doc.text(`Follow-up Date: ${rx.follow_up_date}`, 40, y + 6);
+  }
+
+  doc.setDrawColor(226, 232, 240);
+  doc.line(36, 750, 559, 750);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.5);
+  doc.text(`Authorized Digital Signature: ${rx.doctor_signature}`, 40, 770);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(100, 116, 139);
+  doc.text('Generated by RamReddy Caresync Digital Healthcare Platform (Demo Demonstration Record)', 40, 788);
+
+  doc.save(`${rx.prescription_code}.pdf`);
+}
+
+export function downloadReceiptPdf(apt: {
+  appointment_code: string;
+  slot_date: string;
+  start_time: string;
+  hospital_name: string;
+  doctor_name: string;
+  patient_name: string;
+  consultation_type: string;
+  consultation_fee: number;
+  platform_fee: number;
+  total_amount: number;
+  payment_status: string;
+  invoice_number?: string;
+  transaction_ref?: string;
+}): void {
+  const doc = new jsPDF({ unit: 'pt', format: 'a5' });
+  doc.setFillColor(124, 58, 237);
+  doc.rect(0, 0, 420, 64, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(15);
+  doc.text('RamReddy Caresync Payment Receipt', 28, 30);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.text(apt.hospital_name, 28, 48);
+
+  doc.setTextColor(31, 23, 56);
+  let y = 92;
+  const lines = [
+    ...(apt.invoice_number ? [['Invoice Number', apt.invoice_number]] : []),
+    ...(apt.transaction_ref ? [['Transaction Ref', apt.transaction_ref]] : []),
+    ['Appointment ID', apt.appointment_code],
+    ['Patient', apt.patient_name],
+    ['Doctor', apt.doctor_name],
+    ['Date & Time', `${apt.slot_date} at ${apt.start_time}`],
+    ['Consultation Type', apt.consultation_type === 'online' ? 'Online Video' : 'In-Person Clinic'],
+    ['Consultation Fee', `INR ${apt.consultation_fee}`],
+    ['Platform Service Fee', `INR ${apt.platform_fee}`],
+    ['Total Paid', `INR ${apt.total_amount}`],
+    ['Payment Status', apt.payment_status.toUpperCase()],
+  ];
+
+  lines.forEach(([k, v]) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(107, 96, 133);
+    doc.text(k, 28, y);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(31, 23, 56);
+    doc.text(String(v), 180, y);
+    y += 22;
+  });
+
+  doc.save(`${apt.appointment_code}-receipt.pdf`);
+}

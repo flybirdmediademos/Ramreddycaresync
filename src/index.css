@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cs-primary: #7C3AED;
+    --cs-primary-hover: #6D28D9;
+    --cs-navy: #1F1738;
+    --cs-dock: #2E2A4A;
+    --cs-green: #16A34A;
+    --cs-sky: #EDE5FF;
+    --cs-mint: #ECFDF5;
+    --cs-lavender: #F3E8FF;
+    --cs-peach: #FFF1E6;
+    --cs-bg: #F4F0FA;
+    --cs-card: #FFFFFF;
+    --cs-muted: #6B6085;
+    --cs-border: #E2D9F3;
+    --cs-warning: #F59E0B;
+    --cs-error: #DC2626;
+  }
+
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F4F0FA;
+    color: #1F1738;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.cs-card {
+  background: #FFFFFF;
+  border: 1px solid #E2D9F3;
+  border-radius: 22px;
+  box-shadow: 0 8px 26px rgba(46, 42, 74, 0.05);
+}
+
+.cs-card-soft {
+  border-radius: 22px;
+  box-shadow: 0 8px 26px rgba(46, 42, 74, 0.06);
+}
+
+.cs-dock {
+  background: #2E2A4A;
+  box-shadow: 0 18px 40px rgba(46, 42, 74, 0.28);
+}
+
+.cs-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.cs-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes csFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cs-animate-in {
+  animation: csFadeIn 0.24s ease-out both;
+}
