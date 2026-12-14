@@ -26,7 +26,7 @@ import {
 import { AppShell } from '../../components/layout/AppShell';
 import { Badge, Button, Skeleton, useToast } from '../../components/ui/Primitives';
 import { hasHospitalPermission, useAuth } from '../../context/AuthContext';
-import { apiFetch, formatInr } from '../../lib/api';
+import { apiFetch, downloadHospitalCsvReport, formatInr } from '../../lib/api';
 import { HospitalFrontDeskTabs } from './HospitalFrontDeskTabs';
 import { HospitalOperationsTabs } from './HospitalOperationsTabs';
 import { HospitalFinanceAdminTabs } from './HospitalFinanceAdminTabs';
@@ -169,11 +169,9 @@ export function HospitalDashboardPage() {
               ))}
             </select>
             {canReports && (
-              <a href={`/api/ops/hospital/export-csv?hospitalId=${overview.hospital.id}`}>
-                <Button size="sm" variant="outline">
-                  <Download className="h-4 w-4" /> Export CSV
-                </Button>
-              </a>
+              <Button size="sm" variant="outline" onClick={() => downloadHospitalCsvReport(overview.hospital.id)}>
+                <Download className="h-4 w-4" /> Export CSV
+              </Button>
             )}
           </div>
         </div>

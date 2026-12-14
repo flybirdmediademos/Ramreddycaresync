@@ -20,7 +20,7 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { Badge, Button, Modal, useToast } from '../../components/ui/Primitives';
-import { apiFetch, formatInr } from '../../lib/api';
+import { apiFetch, downloadHospitalCsvReport, formatInr } from '../../lib/api';
 import { downloadReceiptPdf } from '../../lib/pdf';
 import {
   PERMISSION_LABELS,
@@ -426,11 +426,9 @@ export function HospitalFinanceAdminTabs({
                 Daily bookings, online vs walk-in mix, completion rate, and exportable CSV ledger.
               </p>
             </div>
-            <a href={`/api/ops/hospital/export-csv?hospitalId=${data.hospital.id}`}>
-              <Button size="sm" variant="navy">
-                <Download className="h-4 w-4" /> Export CSV Report
-              </Button>
-            </a>
+            <Button size="sm" variant="navy" onClick={() => downloadHospitalCsvReport(data.hospital.id)}>
+              <Download className="h-4 w-4" /> Export CSV Report
+            </Button>
           </div>
 
           <div className="grid sm:grid-cols-4 gap-4">

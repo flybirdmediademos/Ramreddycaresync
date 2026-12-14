@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { apiFetch, setSessionToken } from '../lib/api';
+import { apiFetch, isStaticDemoMode, setSessionToken } from '../lib/api';
 import { useI18n, type LangCode } from '../lib/i18n';
 
 export type UserRole =
@@ -80,7 +80,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         apiFetch<{ user: AuthUser }>('/api/auth/me'),
         apiFetch<{ enabled: boolean }>('/api/auth/demo-config'),
       ]);
-      if (demoRes.status === 'fulfilled') {
+      if (demoRes.status === 'fulfilled' && typeof demoRes.value?.enabled === 'boolean') {
         setDemoEnabled(demoRes.value.enabled);
       }
       if (meRes.status === 'fulfilled') {
@@ -98,11 +98,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refreshUser();
   }, [refreshUser]);
 
-  // Subscribe to Server-Sent Events for real-time slot/queue/notification updates
+  // Subscribe to Server-Sent Events (or local static demo updates) for real-time updates
   useEffect(() => {
     if (!user) return;
-    const es = new EventSource('/api/events');
     const bump = () => setLastRealtimeTick((n) => n + 1);
+    if (isStaticDemoMode()) {
+      window.addEventListener('ramreddy:static-realtime', bump);
+      return () => window.removeEventListener('ramreddy:static-realtime', bump);
+    }
+    const es = new EventSource('/api/events');
     es.addEventListener('slot_updated', bump);
     es.addEventListener('appointment_created', bump);
     es.addEventListener('appointment_updated', bump);
