@@ -124,7 +124,8 @@ export function DoctorProfilePage() {
                 <img
                   src={doctor.portraitUrl}
                   alt={doctor.fullName}
-                  className="relative z-10 h-56 w-48 sm:h-64 sm:w-56 rounded-[28px] object-cover shadow-lg border-2 border-white"
+                  decoding="async"
+                  className="relative z-10 h-56 w-48 sm:h-64 sm:w-56 rounded-[28px] object-cover object-top shadow-lg border-2 border-white"
                 />
               </div>
             </div>

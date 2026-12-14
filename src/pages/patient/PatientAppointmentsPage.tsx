@@ -238,7 +238,9 @@ export function PatientAppointmentsPage() {
                     <img
                       src={apt.doctor_portrait}
                       alt={apt.doctor_name}
-                      className="h-14 w-14 rounded-2xl object-cover border border-[#E2D9F3] shrink-0"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-14 w-14 rounded-2xl object-cover object-top border border-[#E2D9F3] shrink-0"
                     />
                     <div className="min-w-0">
                       <div className="text-xs font-mono font-bold text-[#6B6085]">{apt.appointment_code}</div>

@@ -346,7 +346,8 @@ export function BookAppointmentPage() {
             <img
               src={doctor.portraitUrl}
               alt={doctor.fullName}
-              className="h-16 w-16 rounded-2xl object-cover border border-[#E2D9F3]"
+              decoding="async"
+              className="h-16 w-16 rounded-2xl object-cover object-top border border-[#E2D9F3]"
             />
             <div className="min-w-0 flex-1">
               <h2 className="text-base font-extrabold text-[#1F1738] truncate">{doctor.fullName}</h2>

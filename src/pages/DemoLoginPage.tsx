@@ -178,6 +178,7 @@ export function DemoLoginPage() {
                 <img
                   src="/assets/images/hero-banner.jpg"
                   alt="RamReddy Caresync Doctor Consultation"
+                  decoding="async"
                   className="w-full h-56 sm:h-64 object-cover object-top"
                 />
               </div>

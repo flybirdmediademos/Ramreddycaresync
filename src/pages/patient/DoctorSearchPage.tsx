@@ -361,7 +361,9 @@ export function DoctorSearchPage() {
                       <img
                         src={doc.portraitUrl}
                         alt={doc.fullName}
-                        className="h-20 w-20 rounded-2xl object-cover border border-[#E2D9F3]"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-20 w-20 rounded-2xl object-cover object-top border border-[#E2D9F3]"
                       />
                     </div>
                     <div className="min-w-0 flex-1">

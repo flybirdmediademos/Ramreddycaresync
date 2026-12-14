@@ -244,7 +244,8 @@ export function PatientHomePage() {
               <img
                 src="/assets/images/hero-banner.jpg"
                 alt="RamReddy Caresync Doctor Consultation"
-                className="w-full h-44 sm:h-52 object-cover rounded-3xl border border-white shadow-md"
+                decoding="async"
+                className="w-full h-44 sm:h-52 object-cover object-top rounded-3xl border border-white shadow-md"
               />
             </div>
           </div>
@@ -258,7 +259,8 @@ export function PatientHomePage() {
                 <img
                   src={upcoming.doctor_portrait}
                   alt={upcoming.doctor_name}
-                  className="h-14 w-14 rounded-2xl object-cover border-2 border-white/25"
+                  decoding="async"
+                  className="h-14 w-14 rounded-2xl object-cover object-top border-2 border-white/25"
                 />
                 <div>
                   <div className="flex items-center gap-2">
@@ -351,7 +353,8 @@ export function PatientHomePage() {
                 <img
                   src={featuredDoc.portraitUrl}
                   alt={featuredDoc.fullName}
-                  className="h-36 w-28 sm:h-40 sm:w-32 rounded-2xl object-cover shadow-md border-2 border-white shrink-0"
+                  decoding="async"
+                  className="h-36 w-28 sm:h-40 sm:w-32 rounded-2xl object-cover object-top shadow-md border-2 border-white shrink-0"
                 />
               </div>
             </div>
@@ -422,7 +425,9 @@ export function PatientHomePage() {
                       <img
                         src={doc.portraitUrl}
                         alt={doc.fullName}
-                        className="h-16 w-16 rounded-2xl object-cover border border-[#E2D9F3] shrink-0"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-16 w-16 rounded-2xl object-cover object-top border border-[#E2D9F3] shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1">
@@ -473,7 +478,13 @@ export function PatientHomePage() {
           <div className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto cs-no-scrollbar pb-2">
             {hospitals.map((h) => (
               <div key={h.id} className="min-w-[280px] md:min-w-0 cs-card overflow-hidden flex flex-col">
-                <img src={h.cover_image_url} alt={h.name} className="h-32 w-full object-cover" />
+                <img
+                  src={h.cover_image_url}
+                  alt={h.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-32 w-full object-cover"
+                />
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2">
